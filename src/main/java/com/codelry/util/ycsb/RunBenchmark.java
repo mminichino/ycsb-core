@@ -20,8 +20,12 @@ public class RunBenchmark {
     logger.info("Starting YCSB benchmark");
 
     Option workload = new Option("w", "workload", true, "workload scenario");
-    workload.setRequired(false);
-    options.addOption(workload);
+    Option min = new Option("m", "min", false, "run workloads A-D only");
+    OptionGroup scenarios = new OptionGroup();
+    scenarios.addOption(workload);
+    scenarios.addOption(min);
+    scenarios.setRequired(false);
+    options.addOptionGroup(scenarios);
 
     CommandLineParser parser = new DefaultParser();
     HelpFormatter.Builder formatterBuilder = HelpFormatter.builder();
@@ -30,6 +34,7 @@ public class RunBenchmark {
     try {
       cmd = parser.parse(options, args);
     } catch (ParseException e) {
+      logger.error("Invalid arguments: {}", e.getMessage());
       String header = "Run a YCSB benchmark scenario.";
       String footer = "If a workload scenario is not specified, all scenarios will be run.";
       try {
@@ -41,8 +46,15 @@ public class RunBenchmark {
     }
 
     if (!cmd.hasOption("workload")) {
-      logger.info("Running all scenarios");
-      for (String s : new String[] { "a", "b", "c", "d", "e", "f" }) {
+      String[] workloads;
+      if (cmd.hasOption("min")) {
+        logger.info("Running minimum scenarios (A-D)");
+        workloads = new String[] { "a", "b", "c", "d" };
+      } else {
+        logger.info("Running all scenarios");
+        workloads = new String[] { "a", "b", "c", "d", "e", "f" };
+      }
+      for (String s : workloads) {
         logger.info("Running scenario \"{}\"", s);
         Benchmark benchmark = new Benchmark();
         benchmark.runLoadForWorkload(s);
