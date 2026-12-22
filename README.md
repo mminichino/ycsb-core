@@ -36,7 +36,7 @@ other YCSB tests when using the standard synchronous `DB` interface.
 
 ```groovy
 dependencies {
-    implementation 'com.codelry.util.ycsb:ycsb-core:0.18.8'
+    implementation 'com.codelry.util.ycsb:ycsb-core:0.18.9'
 }
 ```
 
@@ -46,7 +46,7 @@ dependencies {
 <dependency>
   <groupId>com.codelry.util.ycsb</groupId>
   <artifactId>ycsb-core</artifactId>
-  <version>0.18.8</version>
+  <version>0.18.9</version>
 </dependency>
 ```
 
@@ -140,12 +140,16 @@ Each workload run performs this cycle automatically:
 3. **Run** (transaction phase; optional warmup first)
 4. **Cleanup** (if `test.clean` is defined)
 
-Without `-w`, all standard workloads (`a`–`f`) are executed in sequence. With `-w`,
-only the selected workload runs:
+By default, all standard workloads (`a`–`f`) are executed in sequence. With `-m`
+(`--min`), only workloads `a`–`d` run. With `-w` (`--workload`), only the selected
+workload runs. `-m` and `-w` cannot be combined:
 
 ```text
 # all workloads
 bin/<your-app>
+
+# workloads A-D only
+bin/<your-app> -m
 
 # single workload (for example Workload E)
 bin/<your-app> -w e
@@ -160,7 +164,7 @@ plugins {
 }
 
 dependencies {
-    implementation 'com.codelry.util.ycsb:ycsb-core:0.18.8'
+    implementation 'com.codelry.util.ycsb:ycsb-core:0.18.9'
 }
 
 application {
@@ -245,6 +249,12 @@ See [HdrLogProcessing](https://github.com/nitsanw/HdrLogProcessing) and
 [HdrHistogram](https://github.com/HdrHistogram/HdrHistogram) for merge/export tooling.
 
 ## Changelog
+
+### 0.18.9
+
+- `RunBenchmark` option `-m` / `--min` to run workloads A–D only.
+- Pushes to `main` release to GitHub and publish to Maven Central automatically
+  when the project version is new.
 
 ### 0.18.8
 
